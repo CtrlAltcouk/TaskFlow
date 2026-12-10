@@ -10,6 +10,10 @@ CHOICE=Exit
 CUSTOM=192.168.1.2
 DNS_SET=''
 REBOOTED=0
+TMP=$(mktemp -d)
+trap 'rm -rf -- "$TMP"' EXIT
+REBOOT_LOG="$TMP/reboots"
+: > "$REBOOT_LOG"
 sleep(){ :; }
 menu(){ printf '%s' "$CHOICE"; }
 ask(){ printf '%s' "$CUSTOM"; }
@@ -18,13 +22,13 @@ pct(){
   [[ $2 == "$CTID" ]] || return 99
   case "$1" in
     set) [[ $3 == --nameserver ]] || return 99; DNS_SET=$4 ;;
-    reboot) ((REBOOTED+=1)); STATE=healthy ;;
+    reboot) [[ $(umask) == 0022 ]] || return 99; printf x >> "$REBOOT_LOG" ;;
     exec)
       shift 3
       case "$*" in
         'ip -4 -o addr show dev eth0 scope global') [[ $STATE != noip ]] && echo '2: eth0 inet 192.168.1.50/24 scope global eth0' ;;
         'ip -4 route show default') [[ $STATE != noroute ]] && echo 'default via 192.168.1.1 dev eth0' ;;
-        'bash -c '*) if [[ $STATE == aptperm ]]; then STATE=healthy; fi ;;
+        'bash -c '*) local count; count=$(wc -c < "$REBOOT_LOG"); if ((count>REBOOTED)) || [[ $STATE == aptperm ]]; then STATE=healthy; fi; REBOOTED=$count ;;
         timeout*runuser*getent*) [[ $STATE != aptperm && $STATE != dns ]] ;;
         timeout*getent*) [[ $STATE != dns ]] ;;
         timeout*bash*) [[ $STATE != tcp ]] ;;
