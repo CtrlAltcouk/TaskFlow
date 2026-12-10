@@ -126,11 +126,12 @@ tar -C "$SRC" -czf "$TMP/taskflow.tar.gz" public server tests package.json setup
 NET0="name=eth0,bridge=$BRIDGE,ip=$NET"
 if [[ -n $GW ]]; then NET0+=",gw=$GW"; fi
 step '2/5 Creating unprivileged LXC'
-pct create "$CTID" "$TEMPLATE_STORAGE:vztmpl/$TEMPLATE" --hostname "$HOST" --unprivileged 1 --cores "$CORES" --memory "$RAM" --swap "$SWAP" --rootfs "$STORAGE:$DISK" --net0 "$NET0" --onboot "$ONBOOT" --ostype debian
+# Use Debian's normal permissions when extracting the template.
+(umask 022; pct create "$CTID" "$TEMPLATE_STORAGE:vztmpl/$TEMPLATE" --hostname "$HOST" --unprivileged 1 --cores "$CORES" --memory "$RAM" --swap "$SWAP" --rootfs "$STORAGE:$DISK" --net0 "$NET0" --onboot "$ONBOOT" --ostype debian)
 # Never destroy an existing or failed container automatically.
 trap 'echo "Install failed. Inspect container $CTID; it has not been removed." >&2' ERR
 step '3/5 Starting LXC and waiting for network'
-pct start "$CTID"
+(umask 022; pct start "$CTID")
 IP=''
 NET_FAILURE=''
 source "$SRC/scripts/proxmox/network.sh"
