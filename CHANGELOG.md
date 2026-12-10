@@ -7,3 +7,6 @@
 - No login or profile selection; timestamps without personal attribution.
 - Initial API regression test and CI workflow.
 - Proxmox LXC installation, backup and staged update helper scripts.
+
+- Community Scripts-inspired Default, Advanced, Update and Exit menu, automatic CT ID/storage selection, static IPv4, progress stages and read-only dry-run.
+- Pinned Node.js archive SHA-256 and optional port 80 for bare-IP access.

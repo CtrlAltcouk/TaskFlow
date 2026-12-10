@@ -17,17 +17,30 @@ Open http://127.0.0.1:3000. Set TASKFLOW_HOST=0.0.0.0 only on a protected LAN, T
 
 ## Proxmox helper (development preview)
 
-Download the private repository from GitHub or clone it with an authorised, read-only SSH deploy key on the chosen Proxmox node. Review the scripts before running them as root. Never embed a personal access token in the URL or script.
+Download or clone the private repository with an authorised read-only SSH deploy key (or transfer a reviewed checkout to your chosen Proxmox node). Never embed a personal access token in a URL or script, and do not pipe an unreviewed network response into a root shell. GitHub credentials stay on the host, not in the LXC.
 
-From the checked-out source on the Proxmox host:
+From a reviewed checkout on your selected Proxmox host:
 
 ```sh
-bash install.sh 120 local-lvm vmbr0 local
+bash install.sh
 ```
 
-Replace the example CT ID and storage/bridge names with available values on your node. The installer checks for an existing ID, asks for explicit approval, creates an unprivileged Debian 12 LXC (2 CPU, 2 GB RAM, 8 GB disk, DHCP), verifies the downloaded Node.js archive checksum, runs the tests, installs the app as an unprivileged systemd service and prints its IP address. Default port 3000. The installer does not access GitHub from the container, and it does not destroy a failed container.
+The helper uses whiptail when available on an interactive terminal, otherwise a numbered text menu. No host packages are installed just to display the menu.
 
-To update, obtain and review the new source, then run `bash update.sh 120` from that checkout on the host. The script tests the new code, stops TaskFlow, creates a verified database backup, retains the prior application directory, switches code and checks health. Database rollback is manual to avoid discarding later data. No automatic updates from a mutable branch.
+- **Default:** automatic free CT ID, unprivileged Debian 12, 2 cores, 2 GB RAM, 8 GB disk, 512 MiB swap, DHCP, port 3000, start on boot. Automatically selects active storage (prefers local-lvm for disks and local for templates) and a Linux bridge (prefers vmbr0). Review the full plan before confirming.
+- **Advanced:** choose CT ID, hostname, CPU, RAM, disk, swap, active disk/template storage, bridge, DHCP or static IPv4/CIDR and gateway, HTTP port (80 or 1024–65535), and start-on-boot.
+- **Update:** select an existing running TaskFlow CT by ID. The existing update helper tests new code, verifies a database backup, retains prior application files, switches code and checks service health. Obtain and review the updated checkout first. Database rollback is manual to avoid losing newer data.
+- **Exit:** cancel without making changes.
+
+Choose an appropriate trusted LAN bridge; DHCP or static networking must provide internet access for initial dependency installation. For the default port, open http://CONTAINER-IP:3000/; port 80 permits the bare IPv4 address. No application login.
+
+Preview any plan without making changes:
+
+```sh
+bash install.sh --dry-run
+```
+
+The old positional command is still supported: `bash install.sh 120 local-lvm vmbr0 local` (replace the ID and storage/bridge names). The installer never automatically destroys a failed container. Node.js 24.24.0 is pinned to the published SHA-256 for the Linux x64 archive. A non-root service runs TaskFlow; port 80 uses a scoped bind capability.
 
 Inside the LXC, run `bash /opt/taskflow/backup.sh` to create an online SQLite backup. Store copies off the LXC, for example on TrueNAS.
 

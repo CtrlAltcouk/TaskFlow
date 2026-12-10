@@ -8,7 +8,7 @@ SRC=$(cd -- "$(dirname -- "$0")" && pwd)
 [[ -f "$SRC/server/index.js" && -f "$SRC/package.json" ]] || die 'Complete TaskFlow checkout required.'
 [[ $(uname -m) == x86_64 ]] || die 'This installer currently supports x86-64 only.'
 PORT=${TASKFLOW_PORT:-3000}
-[[ $PORT =~ ^[0-9]+$ ]] && (( PORT >= 1024 && PORT <= 65535 )) || die 'Port must be 1024–65535.'
+[[ $PORT =~ ^[0-9]+$ ]] && (( PORT == 80 || (PORT >= 1024 && PORT <= 65535) )) || die 'Port must be 80 or 1024–65535.'
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y ca-certificates curl xz-utils sqlite3
@@ -17,8 +17,7 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 ARCHIVE="node-$NODE_VERSION-linux-x64.tar.xz"
 curl --fail --silent --show-error --location --proto '=https' "https://nodejs.org/dist/$NODE_VERSION/$ARCHIVE" -o "$TMP/$ARCHIVE"
-curl --fail --silent --show-error --location --proto '=https' "https://nodejs.org/dist/$NODE_VERSION/SHASUMS256.txt" -o "$TMP/SHASUMS256.txt"
-(cd "$TMP"; grep "  $ARCHIVE\$" SHASUMS256.txt | sha256sum -c -)
+(cd "$TMP"; printf '%s  %s\n' 'e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17' "$ARCHIVE" | sha256sum -c -)
 mkdir -p /opt/taskflow-node
 tar -xJf "$TMP/$ARCHIVE" --strip-components=1 -C /opt/taskflow-node
 export PATH="/opt/taskflow-node/bin:$PATH"
@@ -44,6 +43,8 @@ Environment=TASKFLOW_DB=/var/lib/taskflow/taskflow.sqlite
 ExecStart=/opt/taskflow-node/bin/node /opt/taskflow/server/index.js
 Restart=on-failure
 RestartSec=3
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
