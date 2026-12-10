@@ -135,10 +135,11 @@ step '3/5 Starting LXC and waiting for network'
 IP=''
 NET_FAILURE=''
 source "$SRC/scripts/proxmox/network.sh"
+repair_guest_permissions || die "Cannot correct container $CTID resolver permissions."
 if ! ensure_network; then
   die "Network not ready. Container $CTID retained; fix its network before retrying. No packages installed."
 fi
-echo "IPv4: $IP; DNS and required network endpoints reachable."
+echo "IPv4: $IP; root and _apt DNS and required network endpoints reachable."
 step '4/5 Installing dependencies and TaskFlow; running tests'
 pct push "$CTID" "$TMP/taskflow.tar.gz" /root/taskflow.tar.gz
 pct exec "$CTID" -- mkdir -p /root/taskflow-install
