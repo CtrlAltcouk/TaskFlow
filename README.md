@@ -12,7 +12,7 @@ Run this on your chosen Proxmox host as root (review the launcher and installer 
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/CtrlAltcouk/TaskFlow/main/scripts/proxmox/taskflow-lxc.sh)"
 ```
 
-This is the public-repository installation command, matching InkPanel's helper. **It will work once TaskFlow is made public.** While this repository remains private, anonymous curl requests return 404; use the authenticated alternative below instead.
+This is the public-repository installation command, matching InkPanel's helper. TaskFlow is now public. If the repository is made private again, use the authenticated alternative below.
 
 The launcher downloads the TaskFlow source into a temporary directory and opens the Default / Advanced / Update / Exit menu. It creates a complete unprivileged Debian LXC, installs Node.js, SQLite and TaskFlow, configures the systemd service and autostart, and displays the IPv4 URL. No manual LXC creation or repository checkout is required. Temporary source files are removed when the launcher exits.
 
@@ -20,7 +20,7 @@ To update, run the same command and select **Update**. Your database stays insid
 
 ### Private-repository alternative
 
-Until the repository is public, run the following with Git and an authorised SSH key already configured on the Proxmox host (a read-only deploy key is sufficient):
+If the repository is private, run the following with Git and an authorised SSH key already configured on the Proxmox host (a read-only deploy key is sufficient):
 
 ```bash
 bash -c 'set -e; d=$(mktemp -d); trap "rm -rf -- \"$d\"" EXIT; git clone --depth 1 --branch main --single-branch git@github.com:CtrlAltcouk/TaskFlow.git "$d"; bash "$d/install.sh"'
@@ -41,7 +41,7 @@ Open http://127.0.0.1:3000. Set TASKFLOW_HOST=0.0.0.0 only on a protected LAN, T
 
 ## Proxmox helper (development preview)
 
-Download or clone the private repository with an authorised read-only SSH deploy key (or transfer a reviewed checkout to your chosen Proxmox node). Never embed a personal access token in a URL or script, and do not pipe an unreviewed network response into a root shell. GitHub credentials stay on the host, not in the LXC.
+Download or clone the repository (use an authorised read-only SSH deploy key if private) (or transfer a reviewed checkout to your chosen Proxmox node). Never embed a personal access token in a URL or script, and do not pipe an unreviewed network response into a root shell. GitHub credentials stay on the host, not in the LXC.
 
 From a reviewed checkout on your selected Proxmox host:
 
@@ -56,7 +56,7 @@ The helper uses whiptail when available on an interactive terminal, otherwise a 
 - **Update:** select an existing running TaskFlow CT by ID. The existing update helper tests new code, verifies a database backup, retains prior application files, switches code and checks service health. Obtain and review the updated checkout first. Database rollback is manual to avoid losing newer data.
 - **Exit:** cancel without making changes.
 
-Choose an appropriate trusted LAN bridge; DHCP or static networking must provide internet access for initial dependency installation. For the default port, open http://CONTAINER-IP:3000/; port 80 permits the bare IPv4 address. No application login.
+Choose an appropriate trusted LAN bridge; DHCP or static networking must provide internet access for initial dependency installation. Before installing any packages, the helper waits for an IPv4 address, a default route, DNS and TCP connectivity to the Debian and Node.js download hosts. If DNS fails, retry, choose Cloudflare public DNS, or specify your own reachable LAN resolver (e.g. Pi-hole). DNS changes require your selection and affect only the new container. If routing or connectivity fails, correct the network and retry. Failed containers are retained for inspection; if a fresh installation has no data to keep, you can remove it in the Proxmox UI and run the launcher again. For the default port, open http://CONTAINER-IP:3000/; port 80 permits the bare IPv4 address. No application login.
 
 Preview any plan without making changes:
 

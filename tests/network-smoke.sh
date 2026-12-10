@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+source "$ROOT/scripts/proxmox/network.sh"
+CTID=103
+IP=''
+NET_FAILURE=''
+STATE=healthy
+CHOICE=Exit
+CUSTOM=192.168.1.2
+DNS_SET=''
+REBOOTED=0
+sleep(){ :; }
+menu(){ printf '%s' "$CHOICE"; }
+ask(){ printf '%s' "$CUSTOM"; }
+ipv4(){ [[ $1 =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; }
+pct(){
+  [[ $2 == "$CTID" ]] || return 99
+  case "$1" in
+    set) [[ $3 == --nameserver ]] || return 99; DNS_SET=$4 ;;
+    reboot) ((REBOOTED+=1)); STATE=healthy ;;
+    exec)
+      shift 3
+      case "$*" in
+        'ip -4 -o addr show dev eth0 scope global') [[ $STATE != noip ]] && echo '2: eth0 inet 192.168.1.50/24 scope global eth0' ;;
+        'ip -4 route show default') [[ $STATE != noroute ]] && echo 'default via 192.168.1.1 dev eth0' ;;
+        timeout*getent*) [[ $STATE != dns ]] ;;
+        timeout*bash*) [[ $STATE != tcp ]] ;;
+        *) : ;;
+      esac ;;
+    *) return 99 ;;
+  esac
+}
+ensure_network
+[[ $IP == 192.168.1.50 && -z $DNS_SET && $REBOOTED == 0 ]]
+STATE=dns CHOICE=Cloudflare
+ensure_network
+[[ $DNS_SET == '1.1.1.1 1.0.0.1' && $REBOOTED == 1 && $IP == 192.168.1.50 ]]
+STATE=dns CHOICE=Custom
+ensure_network
+[[ $DNS_SET == "$CUSTOM" && $REBOOTED == 2 ]]
+for fault in noip noroute tcp dns; do
+  STATE=$fault CHOICE=Exit
+  if ensure_network; then echo "Unexpected success for $fault" >&2; exit 1; fi
+  [[ $REBOOTED == 2 ]]
+done
+echo 'PASS: healthy network, DNS recovery, custom DNS, and safe stop on missing IP/route, blocked TCP or DNS failure.'

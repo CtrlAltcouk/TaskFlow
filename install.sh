@@ -132,12 +132,12 @@ trap 'echo "Install failed. Inspect container $CTID; it has not been removed." >
 step '3/5 Starting LXC and waiting for network'
 pct start "$CTID"
 IP=''
-for attempt in $(seq 1 45); do
-  IP=$(pct exec "$CTID" -- ip -4 -o addr show dev eth0 scope global 2>/dev/null | awk 'NR==1 {split($4,a,"/");print a[1]}' || true)
-  [[ -n $IP ]] && break
-  sleep 2
-done
-[[ -n $IP ]] || die "No IPv4 address. Inspect container $CTID network; container retained."
+NET_FAILURE=''
+source "$SRC/scripts/proxmox/network.sh"
+if ! ensure_network; then
+  die "Network not ready. Container $CTID retained; fix its network before retrying. No packages installed."
+fi
+echo "IPv4: $IP; DNS and required network endpoints reachable."
 step '4/5 Installing dependencies and TaskFlow; running tests'
 pct push "$CTID" "$TMP/taskflow.tar.gz" /root/taskflow.tar.gz
 pct exec "$CTID" -- mkdir -p /root/taskflow-install

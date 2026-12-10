@@ -12,3 +12,5 @@
 - Pinned Node.js archive SHA-256 and optional port 80 for bare-IP access.
 
 - Public curl-based Proxmox bootstrap launcher, with authenticated checkout fallback while the repository remains private.
+
+- Wait for LXC IPv4, routing, DNS and download endpoint connectivity before package installation. Offer container-only DNS recovery and retry, and fail on stale package indexes.

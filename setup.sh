@@ -10,8 +10,12 @@ SRC=$(cd -- "$(dirname -- "$0")" && pwd)
 PORT=${TASKFLOW_PORT:-3000}
 [[ $PORT =~ ^[0-9]+$ ]] && (( PORT == 80 || (PORT >= 1024 && PORT <= 65535) )) || die 'Port must be 80 or 1024–65535.'
 export DEBIAN_FRONTEND=noninteractive
-apt-get update
-apt-get install -y ca-certificates curl xz-utils sqlite3
+# Fail on stale/unreachable repositories instead of proceeding with old indexes.
+for host in deb.debian.org security.debian.org nodejs.org; do
+  timeout 10 getent ahostsv4 "$host" >/dev/null || die "DNS failed for $host; check container DNS and gateway."
+done
+apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o APT::Update::Error-Mode=any update
+apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y ca-certificates curl xz-utils sqlite3
 NODE_VERSION=v24.24.0
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
