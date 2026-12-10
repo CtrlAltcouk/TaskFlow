@@ -16,10 +16,10 @@ test('opens task list directly and preserves the main task workflows',async({pag
   await page.locator('[data-view="settings"]').click()
   await page.locator('#person-name').fill('Person A')
   await page.locator('[data-add-person]').click()
-  await expect(page.getByText('Person A',{exact:true}).first()).toBeVisible()
+  await expect(page.locator('.settings-panel').filter({has:page.getByRole('heading',{name:'People',exact:true})}).getByText('Person A',{exact:true})).toBeVisible()
   await page.locator('#person-name').fill('Person B')
   await page.locator('[data-add-person]').click()
-  await expect(page.getByText('Person B',{exact:true}).first()).toBeVisible()
+  await expect(page.locator('.settings-panel').filter({has:page.getByRole('heading',{name:'People',exact:true})}).getByText('Person B',{exact:true})).toBeVisible()
   await page.locator('[data-view="tasks"]').click()
   async function create(title,tree){
     await page.locator('#new-task').click()

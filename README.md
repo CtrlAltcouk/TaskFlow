@@ -37,7 +37,7 @@ The UI exports and restores the entire TaskFlow instance (tasks, assignments, pe
 
 ## Branding
 
-Existing task tracker CSS remains; branding.css uses a fallback wordmark until the owner provides taskflow-brand.woff2. Place the authorised font asset in public/ with that filename.
+Existing task tracker CSS remains; branding.css uses a fallback wordmark until the owner provides taskflow-brand.woff2. Place the authorised font asset in public/ with that filename and uncomment the @font-face rule in branding.css.
 
 ## Development status
 
