@@ -24,6 +24,8 @@ pct(){
       case "$*" in
         'ip -4 -o addr show dev eth0 scope global') [[ $STATE != noip ]] && echo '2: eth0 inet 192.168.1.50/24 scope global eth0' ;;
         'ip -4 route show default') [[ $STATE != noroute ]] && echo 'default via 192.168.1.1 dev eth0' ;;
+        'bash -c '*) if [[ $STATE == aptperm ]]; then STATE=healthy; fi ;;
+        timeout*runuser*getent*) [[ $STATE != aptperm && $STATE != dns ]] ;;
         timeout*getent*) [[ $STATE != dns ]] ;;
         timeout*bash*) [[ $STATE != tcp ]] ;;
         *) : ;;
@@ -39,9 +41,17 @@ ensure_network
 STATE=dns CHOICE=Custom
 ensure_network
 [[ $DNS_SET == "$CUSTOM" && $REBOOTED == 2 ]]
-for fault in noip noroute tcp dns; do
+STATE=aptperm CHOICE=Permissions
+ensure_network
+[[ $REBOOTED == 2 && $STATE == healthy ]]
+for fault in noip noroute tcp dns aptperm; do
   STATE=$fault CHOICE=Exit
   if ensure_network; then echo "Unexpected success for $fault" >&2; exit 1; fi
   [[ $REBOOTED == 2 ]]
 done
-echo 'PASS: healthy network, DNS recovery, custom DNS, and safe stop on missing IP/route, blocked TCP or DNS failure.'
+grep -Fq '(umask 022; pct create ' "$ROOT/install.sh"
+grep -Fq '(umask 022; pct start ' "$ROOT/install.sh"
+grep -Fxq 'umask 022' "$ROOT/setup.sh"
+grep -Fq 'runuser -u _apt -- getent' "$ROOT/setup.sh"
+grep -Fq 'runuser -u taskflow -- /opt/taskflow-node/bin/node --version' "$ROOT/setup.sh"
+echo 'PASS: healthy network, DNS recovery, root-only DNS permissions recovery, scoped umask, and safe stop on network failures.'
