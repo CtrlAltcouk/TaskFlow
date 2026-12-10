@@ -13,8 +13,9 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: find public -name '*.js' -print0 | xargs -0 -n1 node --check
-      - run: for script in install.sh setup.sh update.sh backup.sh tests/installer-smoke.sh; do bash -n "$script" || exit 1; done
+      - run: for script in install.sh setup.sh update.sh backup.sh tests/installer-smoke.sh scripts/proxmox/taskflow-lxc.sh tests/launcher-smoke.sh; do bash -n "$script" || exit 1; done
       - run: sudo bash tests/installer-smoke.sh
+      - run: sudo bash tests/launcher-smoke.sh
       - name: Install pinned browser test runner
         run: npm install --no-save --package-lock=false @playwright/test@1.65.1
       - run: npx playwright install --with-deps chromium

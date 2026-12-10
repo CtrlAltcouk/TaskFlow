@@ -6,17 +6,27 @@ Development preview v0.1.0. Do not treat as a verified production release yet. E
 
 ## Quick start — Proxmox LXC
 
-Run the following **single command on your chosen Proxmox host as root**, after reviewing the current installer and confirming the main branch CI checks passed. Your host must already have Git and an authorised SSH key for this private repository (a read-only deploy key is sufficient).
+Run this on your chosen Proxmox host as root (review the launcher and installer before running remote code, and check that the main branch CI is green):
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/CtrlAltcouk/TaskFlow/main/scripts/proxmox/taskflow-lxc.sh)"
+```
+
+This is the public-repository installation command, matching InkPanel's helper. **It will work once TaskFlow is made public.** While this repository remains private, anonymous curl requests return 404; use the authenticated alternative below instead.
+
+The launcher downloads the TaskFlow source into a temporary directory and opens the Default / Advanced / Update / Exit menu. It creates a complete unprivileged Debian LXC, installs Node.js, SQLite and TaskFlow, configures the systemd service and autostart, and displays the IPv4 URL. No manual LXC creation or repository checkout is required. Temporary source files are removed when the launcher exits.
+
+To update, run the same command and select **Update**. Your database stays inside the existing LXC.
+
+### Private-repository alternative
+
+Until the repository is public, run the following with Git and an authorised SSH key already configured on the Proxmox host (a read-only deploy key is sufficient):
 
 ```bash
 bash -c 'set -e; d=$(mktemp -d); trap "rm -rf -- \"$d\"" EXIT; git clone --depth 1 --branch main --single-branch git@github.com:CtrlAltcouk/TaskFlow.git "$d"; bash "$d/install.sh"'
 ```
 
-The command clones TaskFlow into a temporary directory, launches the Default / Advanced / Update / Exit menu, and removes the temporary checkout when the installer exits. The installer creates a complete unprivileged Debian LXC, installs Node.js, the application and SQLite, configures the systemd service and prints the IPv4 URL. No manual LXC creation or separate download is needed.
-
-To update an existing installation, run the same command and choose **Update**. Your database remains inside the existing container. GitHub credentials remain on the Proxmox host.
-
-Because TaskFlow is private, the anonymous `curl` command used for public InkPanel cannot download its source. Configure authorised SSH access first; never put a personal access token into a command or script. See [GitHub deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys). If you prefer to review and retain a local checkout instead, use the manual instructions below.
+Never embed a personal access token in a URL or script. GitHub credentials stay on the host. See [GitHub deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys).
 
 ## Run locally
 

@@ -10,3 +10,5 @@
 
 - Community Scripts-inspired Default, Advanced, Update and Exit menu, automatic CT ID/storage selection, static IPv4, progress stages and read-only dry-run.
 - Pinned Node.js archive SHA-256 and optional port 80 for bare-IP access.
+
+- Public curl-based Proxmox bootstrap launcher, with authenticated checkout fallback while the repository remains private.
