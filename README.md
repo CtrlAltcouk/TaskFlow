@@ -37,7 +37,7 @@ The UI exports and restores the entire TaskFlow instance (tasks, assignments, pe
 
 ## Branding
 
-Existing task tracker CSS remains; branding.css uses a fallback wordmark until the owner provides taskflow-brand.woff2. Place the authorised font asset in public/ with that filename and uncomment the @font-face rule in branding.css.
+Existing task tracker CSS remains. The header wordmark and favicon use outlines generated from the owner-supplied Modified Dela Gothic One font, with white Task (#ffffff) and exact CtrlAlt pink Flow (#f7a4a2), as defined in the CtrlAlt website source. The SVG needs no font download or external request. No other interface colours were changed.
 
 ## Development status
 
