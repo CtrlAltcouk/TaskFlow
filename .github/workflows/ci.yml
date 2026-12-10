@@ -1,0 +1,16 @@
+name: TaskFlow validation
+on:
+  push:
+  pull_request:
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm run check
+      - run: npm test
+      - run: find public -name '*.js' -print0 | xargs -0 -n1 node --check
+      - run: bash -n install.sh setup.sh update.sh backup.sh

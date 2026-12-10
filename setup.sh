@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 077
+die(){ echo "TaskFlow: $*" >&2; exit 1; }
+[[ $EUID -eq 0 ]] || die 'Run as root inside a fresh Debian 12 container.'
+[[ ! -e /opt/taskflow && ! -e /var/lib/taskflow && ! -e /etc/systemd/system/taskflow.service ]] || die 'Existing deployment detected; use update.sh.'
+SRC=$(cd -- "$(dirname -- "$0")" && pwd)
+[[ -f "$SRC/server/index.js" && -f "$SRC/package.json" ]] || die 'Complete TaskFlow checkout required.'
+[[ $(uname -m) == x86_64 ]] || die 'This installer currently supports x86-64 only.'
+PORT=${TASKFLOW_PORT:-3000}
+[[ $PORT =~ ^[0-9]+$ ]] && (( PORT >= 1024 && PORT <= 65535 )) || die 'Port must be 1024–65535.'
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y ca-certificates curl xz-utils sqlite3
+NODE_VERSION=v24.24.0
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+ARCHIVE="node-$NODE_VERSION-linux-x64.tar.xz"
+curl --fail --silent --show-error --location --proto '=https' "https://nodejs.org/dist/$NODE_VERSION/$ARCHIVE" -o "$TMP/$ARCHIVE"
+curl --fail --silent --show-error --location --proto '=https' "https://nodejs.org/dist/$NODE_VERSION/SHASUMS256.txt" -o "$TMP/SHASUMS256.txt"
+(cd "$TMP"; grep "  $ARCHIVE\$" SHASUMS256.txt | sha256sum -c -)
+mkdir -p /opt/taskflow-node
+tar -xJf "$TMP/$ARCHIVE" --strip-components=1 -C /opt/taskflow-node
+export PATH="/opt/taskflow-node/bin:$PATH"
+(cd "$SRC"; npm test)
+id taskflow >/dev/null 2>&1 || useradd --system --home-dir /var/lib/taskflow --shell /usr/sbin/nologin taskflow
+install -d -m 0755 /opt/taskflow
+cp -a "$SRC/public" "$SRC/server" "$SRC/tests" "$SRC/package.json" "$SRC/backup.sh" /opt/taskflow/
+chown -R root:root /opt/taskflow
+chmod -R a+rX,go-w /opt/taskflow
+install -d -m 0700 -o taskflow -g taskflow /var/lib/taskflow
+cat >/etc/systemd/system/taskflow.service <<EOF
+[Unit]
+Description=TaskFlow shared household task tracker
+After=network.target
+[Service]
+Type=simple
+User=taskflow
+Group=taskflow
+WorkingDirectory=/opt/taskflow
+Environment=TASKFLOW_HOST=0.0.0.0
+Environment=TASKFLOW_PORT=$PORT
+Environment=TASKFLOW_DB=/var/lib/taskflow/taskflow.sqlite
+ExecStart=/opt/taskflow-node/bin/node /opt/taskflow/server/index.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/taskflow
+UMask=0077
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now taskflow
+for attempt in $(seq 1 30); do
+  if curl -fsS "http://127.0.0.1:$PORT/api/health"; then echo; echo "TaskFlow is running on port $PORT."; exit 0; fi
+  sleep 1
+done
+journalctl -u taskflow -n 30 --no-pager >&2
+die 'Health check failed. Inspect the service before retrying.'
