@@ -14,3 +14,5 @@
 - Public curl-based Proxmox bootstrap launcher, with authenticated checkout fallback while the repository remains private.
 
 - Wait for LXC IPv4, routing, DNS and download endpoint connectivity before package installation. Offer container-only DNS recovery and retry, and fail on stale package indexes.
+
+- Expand hierarchy diagram to available screen width and height, default to readable 100% zoom, improve pointer-capture panning and retain pan position on refresh; Fit Diagram fits both axes.

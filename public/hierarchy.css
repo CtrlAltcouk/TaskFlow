@@ -162,3 +162,14 @@
 }
 .hierarchy.tt-drag-active .tt-root-drop{display:block}
 .hierarchy .tt-root-drop.tt-drop-root{color:var(--orange);background:var(--alt);outline:2px dashed var(--orange);outline-offset:-2px}
+
+/* Diagram-only workspace: use available desktop width and height, not the list's max width. */
+.hierarchy.hierarchy--diagram .tt-page{max-width:none;width:100%;padding:14px}
+.hierarchy .tt-diagram-panel{min-width:0}
+.hierarchy .tt-diagram-panel .tt-viewport{height:76vh;height:76dvh;min-height:420px;max-height:none;user-select:none;-webkit-user-select:none}
+.hierarchy .tt-diagram-panel .tt-canvas{overflow:hidden}
+.hierarchy .tt-diagram-panel .tt-stage{cursor:grab}
+.hierarchy .tt-diagram-panel .tt-node{cursor:grab}
+.hierarchy .tt-diagram-panel .tt-node button,.hierarchy .tt-diagram-panel .tt-node input{cursor:pointer}
+.hierarchy .tt-diagram-panel .tt-viewport.tt-panning,.hierarchy .tt-diagram-panel .tt-viewport.tt-panning *{cursor:grabbing!important;user-select:none}
+@media(max-width:620px){.hierarchy.hierarchy--diagram .tt-page{padding:8px}.hierarchy .tt-diagram-panel .tt-viewport{height:65dvh;min-height:340px}}
