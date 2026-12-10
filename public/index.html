@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="branding.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="multi-filter.css">
+  <link rel="stylesheet" href="platform-header.css">
+  <link rel="stylesheet" href="workload-parity.css">
+  <link rel="stylesheet" href="hierarchy.css">
+  <link rel="stylesheet" href="shared-tasks.css">
+</head>
+<body>
+  <header class="platform-header">
+    <div class="platform-brand" aria-label="TaskFlow"><span class="taskflow-wordmark">TaskFlow</span></div>
+    <div class="platform-header-actions">
+      <div class="platform-connection" role="status"><span class="platform-status-dot" aria-hidden="true"></span><span>Live</span></div>
+      <button id="theme" class="platform-theme" type="button" aria-pressed="true"><span class="platform-icon" data-theme-icon aria-hidden="true">☀</span><span data-theme-label>Light theme</span></button>
+    </div>
+  </header>
+  <nav class="tabbar">
+    <button class="tab-btn active" data-view="tasks">📋 Tasks</button>
+    <button class="tab-btn" data-view="dashboard">📊 Dashboard</button>
+    <button class="tab-btn" data-view="settings">⚙️ Settings</button>
+    <div class="tabbar-right">
+      <label id="owner-wrap" class="owner-picker hidden">View tasks for <select id="owner-select" aria-label="View tasks for"></select></label>
+      <button id="export" class="btn-topbar" type="button">⬇ Backup</button>
+      <button id="restore" class="btn-topbar" type="button">⬆ Restore</button>
+      <input id="restore-input" type="file" accept=".json,application/json" hidden>
+      <button id="new-task" class="btn-new">+ New Task</button>
+    </div>
+  </nav>
+  <main id="app" class="content"><div class="state">Loading TaskFlow…</div></main>
+
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form" method="dialog">
+      <h3 id="task-dialog-title">New Task</h3>
+      <div class="form-group"><label><input id="gantt-enabled" type="checkbox" checked> Gantt chart</label><small id="task-type-help">Untick to use hierarchical tasks.</small></div>
+      <div class="form-grid">
+        <div class="form-group full"><label>Task *</label><input id="title" required maxlength="300"></div>
+        <div class="form-group full hidden" id="task-people-field"><label id="task-people-label">Assigned to</label><div id="task-people" class="shared-people-options" role="group" aria-labelledby="task-people-label"></div><small>Select any people, or leave empty for an unassigned task.</small></div>
+        <div class="form-group full"><label>Description</label><textarea id="description" rows="4"></textarea></div>
+        <div class="form-group"><label>Requestor *</label><select id="requestor" required></select></div>
+        <div class="form-group"><label>Sector *</label><select id="sector" required></select></div>
+        <div class="form-group"><label>Sub-Group *</label><select id="subGroup" required></select></div>
+        <div class="form-group"><label>Urgency *</label><select id="urgency" required></select></div>
+        <div class="form-group"><label>Rank</label><select id="rank"></select></div>
+        <div class="form-group"><label>Status *</label><select id="status" required></select></div>
+        <div class="form-group"><label>Progress *</label><select id="progress" required></select></div>
+        <div class="form-group"><label>Completion %</label><input id="completion" type="number" min="0" max="100" value="0"></div>
+        <div class="form-group"><label>Target Date</label><input id="targetDate" type="date"></div>
+        <div class="form-group"><label>Completed Date</label><input id="completedDate" type="date"></div>
+      </div>
+      <div class="modal-actions">
+        <div class="modal-actions-left"><button type="button" id="delete-task" class="btn-danger hidden">Delete</button></div>
+        <button type="button" id="cancel-task" class="btn-secondary">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="subtask-dialog" class="modal">
+    <form id="subtask-form" method="dialog">
+      <h3 id="subtask-dialog-title">Add Sub-task</h3>
+      <div class="form-group full"><label>Description *</label><textarea id="subtask-description" rows="3" required></textarea></div>
+      <div class="form-grid modal-grid-gap">
+        <div class="form-group"><label>Owner</label><select id="subtask-owner"></select></div>
+        <div class="form-group hidden"><label for="subtask-assignee">Assigned to (optional)</label><select id="subtask-assignee"></select></div>
+        <div class="form-group"><label>Progress %</label><input id="subtask-progress" type="number" min="0" max="100" value="0"></div>
+        <div class="form-group"><label>Plan Start</label><input id="plan-start" type="date"></div>
+        <div class="form-group"><label>Plan End</label><input id="plan-end" type="date"></div>
+        <div class="form-group"><label>Actual Start</label><input id="actual-start" type="date"></div>
+        <div class="form-group"><label>Actual End</label><input id="actual-end" type="date"></div>
+      </div>
+      <div class="modal-actions">
+        <div class="modal-actions-left"><button type="button" id="delete-subtask" class="btn-danger hidden">Delete</button></div>
+        <button type="button" id="cancel-subtask" class="btn-secondary">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="heading-dialog" class="modal modal-small">
+    <form id="heading-form" method="dialog">
+      <h3 id="heading-dialog-title">Add Heading</h3>
+      <div class="form-group full"><label>Heading Text *</label><input id="heading-label" required maxlength="240" placeholder="e.g. Information Collection"></div>
+      <div class="modal-actions">
+        <div class="modal-actions-left"><button type="button" id="delete-heading" class="btn-danger hidden">Delete</button></div>
+        <button type="button" id="cancel-heading" class="btn-secondary">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+  <dialog id="hierarchy-dialog" class="modal hierarchy-dialog">
+    <form id="hierarchy-form"><h3 id="h-dialog-title">Add work item</h3><p id="h-location" class="task-header-desc"></p>
+    <div class="form-grid"><div class="form-group full"><label for="h-title">Work item *</label><input id="h-title" required maxlength="300"></div>
+    <div class="form-group full"><label for="h-description">Description / notes</label><textarea id="h-description" rows="4" maxlength="10000"></textarea></div>
+    <div class="form-group"><label for="h-owner">Owner</label><input id="h-owner" maxlength="200" list="h-owners"><datalist id="h-owners"></datalist></div>
+    <div class="form-group hidden"><label for="h-assignee">Assigned to (optional)</label><select id="h-assignee"></select></div>
+    <div class="form-group"><label for="h-status">Status</label><select id="h-status"><option value="todo">To Do</option><option value="doing">In Progress</option><option value="blocked">Blocked</option><option value="done">Completed</option></select></div>
+    <div class="form-group full"><small id="h-status-help"></small></div></div><div class="modal-actions"><button type="button" id="h-cancel" class="btn-secondary">Cancel</button><button type="submit" class="btn-primary">Save item</button></div></form>
+  </dialog>
+  <script type="module" src="search-focus.js"></script>
+</body>
+</html>

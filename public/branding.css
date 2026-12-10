@@ -1,0 +1,5 @@
+/* Optional owner-provided font: put taskflow-brand.woff2 next to this file. */
+@font-face{font-family:TaskFlowBrand;src:url('taskflow-brand.woff2') format('woff2');font-display:swap}
+.taskflow-wordmark{font-family:TaskFlowBrand,system-ui,sans-serif;font-weight:800;font-size:25px;letter-spacing:-.045em;color:var(--orange)}
+@media(max-width:900px){body .platform-header{min-height:58px;flex-wrap:nowrap}body .tabbar{top:58px}}
+@media(max-width:620px){body .tabbar .owner-picker{display:flex}}
