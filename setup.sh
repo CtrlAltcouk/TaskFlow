@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-umask 077
+umask 022
 die(){ echo "TaskFlow: $*" >&2; exit 1; }
 [[ $EUID -eq 0 ]] || die 'Run as root inside a fresh Debian 12 container.'
 [[ ! -e /opt/taskflow && ! -e /var/lib/taskflow && ! -e /etc/systemd/system/taskflow.service ]] || die 'Existing deployment detected; use update.sh.'
@@ -12,7 +12,8 @@ PORT=${TASKFLOW_PORT:-3000}
 export DEBIAN_FRONTEND=noninteractive
 # Fail on stale/unreachable repositories instead of proceeding with old indexes.
 for host in deb.debian.org security.debian.org nodejs.org; do
-  timeout 10 getent ahostsv4 "$host" >/dev/null || die "DNS failed for $host; check container DNS and gateway."
+  timeout 10 getent ahostsv4 "$host" >/dev/null || die "Root DNS failed for $host; check container DNS and gateway."
+  timeout 10 runuser -u _apt -- getent ahostsv4 "$host" >/dev/null || die "_apt DNS failed for $host; inspect resolver file permissions."
 done
 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 -o APT::Update::Error-Mode=any update
 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=20 -o Acquire::https::Timeout=20 install -y ca-certificates curl xz-utils sqlite3
@@ -22,8 +23,10 @@ trap 'rm -rf "$TMP"' EXIT
 ARCHIVE="node-$NODE_VERSION-linux-x64.tar.xz"
 curl --fail --silent --show-error --location --proto '=https' "https://nodejs.org/dist/$NODE_VERSION/$ARCHIVE" -o "$TMP/$ARCHIVE"
 (cd "$TMP"; printf '%s  %s\n' 'e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17' "$ARCHIVE" | sha256sum -c -)
-mkdir -p /opt/taskflow-node
-tar -xJf "$TMP/$ARCHIVE" --strip-components=1 -C /opt/taskflow-node
+install -d -m 0755 /opt/taskflow-node
+tar -xJf "$TMP/$ARCHIVE" --strip-components=1 --no-same-owner -C /opt/taskflow-node
+chown -R root:root /opt/taskflow-node
+chmod -R a+rX,go-w /opt/taskflow-node
 export PATH="/opt/taskflow-node/bin:$PATH"
 (cd "$SRC"; npm test)
 id taskflow >/dev/null 2>&1 || useradd --system --home-dir /var/lib/taskflow --shell /usr/sbin/nologin taskflow
@@ -32,6 +35,8 @@ cp -a "$SRC/public" "$SRC/server" "$SRC/tests" "$SRC/package.json" "$SRC/backup.
 chown -R root:root /opt/taskflow
 chmod -R a+rX,go-w /opt/taskflow
 install -d -m 0700 -o taskflow -g taskflow /var/lib/taskflow
+runuser -u taskflow -- /opt/taskflow-node/bin/node --version || die 'Service user cannot execute Node.js.'
+runuser -u taskflow -- test -r /opt/taskflow/server/index.js || die 'Service user cannot read application.'
 cat >/etc/systemd/system/taskflow.service <<EOF
 [Unit]
 Description=TaskFlow shared household task tracker
