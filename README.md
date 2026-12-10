@@ -4,6 +4,20 @@ Standalone shared household task and project management. Opens directly to the t
 
 Development preview v0.1.0. Do not treat as a verified production release yet. Existing frontend and hierarchy algorithms are retained; the backend is rewritten for local SQLite with atomic aggregate writes, version checks and a local audit ledger. Task assignments use independent local IDs; completion timestamps are recorded but no person is claimed as the actor.
 
+## Quick start — Proxmox LXC
+
+Run the following **single command on your chosen Proxmox host as root**, after reviewing the current installer and confirming the main branch CI checks passed. Your host must already have Git and an authorised SSH key for this private repository (a read-only deploy key is sufficient).
+
+```bash
+bash -c 'set -e; d=$(mktemp -d); trap "rm -rf -- \"$d\"" EXIT; git clone --depth 1 --branch main --single-branch git@github.com:CtrlAltcouk/TaskFlow.git "$d"; bash "$d/install.sh"'
+```
+
+The command clones TaskFlow into a temporary directory, launches the Default / Advanced / Update / Exit menu, and removes the temporary checkout when the installer exits. The installer creates a complete unprivileged Debian LXC, installs Node.js, the application and SQLite, configures the systemd service and prints the IPv4 URL. No manual LXC creation or separate download is needed.
+
+To update an existing installation, run the same command and choose **Update**. Your database remains inside the existing container. GitHub credentials remain on the Proxmox host.
+
+Because TaskFlow is private, the anonymous `curl` command used for public InkPanel cannot download its source. Configure authorised SSH access first; never put a personal access token into a command or script. See [GitHub deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys). If you prefer to review and retain a local checkout instead, use the manual instructions below.
+
 ## Run locally
 
 Node.js 24 LTS, no npm dependencies.
