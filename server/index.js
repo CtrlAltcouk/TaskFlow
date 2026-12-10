@@ -49,7 +49,7 @@ export function createTaskFlow({dbPath=process.env.TASKFLOW_DB||resolve('data/ta
       }
       if((m=match(/^tasks\/(\d+)\/(subtasks|headings)$/))&&method==='POST')return json(res,201,{task:write(s=>d.timelineCreate(s,id(m[1]),m[2]==='subtasks'?'subtask':'heading',b,h))})
       if((m=match(/^(subtasks|headings)\/(\d+)$/))&&['PUT','DELETE'].includes(method))return json(res,200,{task:write(s=>d.timelineChange(s,id(m[2]),m[1]==='subtasks'?'subtask':'heading',b,h,method==='DELETE'))})
-      if((m=match(/^tasks\/(\d+)\/timeline-order$/))&&method==='PUT')return json(res,200,{task:write(s=>d.timelineOrder(s,id(m[1]),b))})
+      if((m=match(/^tasks\/(\d+)\/timeline-order$/))&&method==='PUT')return json(res,200,{task:write(s=>d.timelineOrder(s,id(m[1]),b,h))})
       if((m=match(/^tasks\/(\d+)\/work-items(?:\/(move|order|complete|\d+))?$/))&&['POST','PUT','DELETE'].includes(method))return json(res,method==='POST'?201:200,{task:write(s=>d.workChange(s,id(m[1]),m[2]||'',method,b,h,q))})
       if(route==='people'&&method==='POST'){write(s=>d.changePerson(s,null,b));return json(res,201,{ok:true})}
       if((m=match(/^people\/([0-9a-f-]{36})$/i))&&['PUT','DELETE'].includes(method)){write(s=>d.changePerson(s,m[1],b,method==='DELETE'));return json(res,200,{ok:true})}

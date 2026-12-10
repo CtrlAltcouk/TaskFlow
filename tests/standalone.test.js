@@ -19,7 +19,7 @@ test('direct shared access, Gantt, hierarchy, assignments, restore and persisten
     const ids=(await req('team')).data.owners.slice(1).map(p=>p.id)
     let g=(await req('tasks','POST',{...form,participantIds:ids})).data.task;assert.equal(g.participants.length,2)
     assert.equal((await req('tasks?ownerId='+ids[1])).data.tasks.length,1)
-    g=(await req('tasks/'+g.id+'/headings','POST',{label:'Planning'})).data.task
+    g=(await req('tasks/'+g.id+'/headings','POST',{label:'Planning'},g.version)).data.task
     const sub={description:'Measure',progress:0,assigneeId:ids[1],planStart:'2027-01-02',planEnd:'2027-01-02'}
     const old=g.version
     g=(await req('tasks/'+g.id+'/subtasks','POST',sub,g.version)).data.task;assert.equal(g.timeline.length,2)

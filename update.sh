@@ -23,7 +23,7 @@ stage=$1
 export PATH="/opt/taskflow-node/bin:$PATH"
 cd "$stage"; npm test
 systemctl stop taskflow
-backup=$(bash /opt/taskflow/backup.sh)
+if ! backup=$(bash /opt/taskflow/backup.sh); then systemctl start taskflow; echo 'Database backup failed; original service restarted.' >&2; exit 1; fi
 old=$(mktemp -d /opt/taskflow-previous.XXXXXX)
 rmdir "$old"
 mv /opt/taskflow "$old"

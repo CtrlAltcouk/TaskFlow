@@ -14,3 +14,7 @@ jobs:
       - run: npm test
       - run: find public -name '*.js' -print0 | xargs -0 -n1 node --check
       - run: bash -n install.sh setup.sh update.sh backup.sh
+      - name: Install pinned browser test runner
+        run: npm install --no-save --package-lock=false @playwright/test@1.65.1
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test browser/taskflow.spec.js --workers=1
