@@ -9,8 +9,8 @@
 .hierarchy .tt-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:3px 0 14px}
 .hierarchy .tt-intro h1{font-size:17px;color:var(--strong)}
 .hierarchy .tt-intro p{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
-.hierarchy .tt-eyebrow{font-size:9px;color:var(--orange);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
-.hierarchy .tt-demo{border:1px solid #58402a;background:#ed7d3114;color:#edac7b;border-radius:12px;padding:4px 8px;font-size:9px;white-space:nowrap}
+.hierarchy .tt-eyebrow{font-size:9px;color:var(--accent-text);text-transform:uppercase;letter-spacing:.8px;margin-bottom:5px}
+.hierarchy .tt-demo{border:1px solid var(--accent-line);background:#f7a4a214;color:var(--accent-text);border-radius:12px;padding:4px 8px;font-size:9px;white-space:nowrap}
 .hierarchy .tt-select{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--border);border-radius:7px;background:var(--surface);margin-bottom:12px}
 .hierarchy .tt-select label{font-size:10px;color:var(--muted)}
 .hierarchy .tt-select select{max-width:100%;min-width:230px;padding:6px 9px;color:var(--text);background:var(--input);border:1px solid var(--border);border-radius:6px}
@@ -24,12 +24,12 @@
 .hierarchy .tt-view-toggle{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--surface)}
 .hierarchy .tt-view-toggle button{font:inherit;font-size:11px;padding:8px 14px;border:0;border-radius:0;background:transparent;color:var(--muted)}
 .hierarchy .tt-view-toggle button+button{border-left:1px solid var(--border)}
-.hierarchy .tt-view-toggle button[aria-pressed=true]{background:#ed7d311c;color:var(--orange);box-shadow:inset 0 -2px var(--orange);font-weight:700}
+.hierarchy .tt-view-toggle button[aria-pressed=true]{background:#f7a4a21c;color:var(--accent-text);box-shadow:inset 0 -2px var(--brand-pink);font-weight:700}
 .hierarchy .tt-tools{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
 .hierarchy .tt-filter{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);margin-right:8px}
 .hierarchy .tt-trail{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:4px 0 12px;font-size:10px;color:var(--muted)}
 .hierarchy .tt-trail button{font:inherit;font-size:10px;background:transparent;border:0;padding:4px;color:var(--muted)}
-.hierarchy .tt-trail button:last-of-type{color:var(--orange)}
+.hierarchy .tt-trail button:last-of-type{color:var(--accent-text)}
 .hierarchy .tt-trail .btn-secondary{border:1px solid var(--border);background:var(--input);padding:4px 8px;margin-right:5px}
 .hierarchy .tt-branch{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:12px 14px;margin-bottom:12px}
 .hierarchy .tt-branch h2{font-size:13px;color:var(--strong);margin-bottom:5px}
@@ -37,7 +37,7 @@
 .hierarchy .tt-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden}
 .hierarchy .tt-list-scroll{overflow:auto}
 .hierarchy .tt-list-content{min-width:680px}
-.hierarchy .tt-list-head{display:flex;gap:10px;align-items:center;padding:8px 12px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;background:var(--surface);border-bottom:2px solid var(--orange)}
+.hierarchy .tt-list-head{display:flex;gap:10px;align-items:center;padding:8px 12px;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;background:var(--surface);border-bottom:2px solid var(--brand-pink)}
 .hierarchy .tt-list-head .tt-h-name{flex:1;padding-left:49px}
 .hierarchy .tt-list-head .tt-h-status{width:104px}
 .hierarchy .tt-list-head .tt-h-progress{width:125px}
@@ -47,7 +47,7 @@
 .hierarchy .tt-toggle{border:0;background:transparent;color:var(--muted);font:inherit;width:22px;flex:none;padding:3px}
 .hierarchy .tt-row-title{flex:1;min-width:110px}
 .hierarchy .tt-title-link{font:inherit;font-size:12px;font-weight:700;border:0;background:transparent;color:var(--strong);padding:0;text-align:left;overflow-wrap:anywhere}
-.hierarchy .tt-title-link:hover{color:var(--orange);text-decoration:underline}
+.hierarchy .tt-title-link:hover{color:var(--accent-text);text-decoration:underline}
 .hierarchy .tt-sub{font-size:10px;color:var(--muted);margin-top:4px}
 .hierarchy .tt-complete .tt-title-link{text-decoration:line-through;color:var(--muted)}
 .hierarchy .tt-row>.badge{width:104px;text-align:center;overflow:hidden;text-overflow:ellipsis}
@@ -62,32 +62,32 @@
 .hierarchy .tt-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10px;color:var(--muted);margin-top:14px;line-height:1.6}
 .hierarchy .tt-diagram-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:var(--surface);border-bottom:1px solid var(--border)}
 .hierarchy .tt-diagram-toolbar>span:first-child{font-size:10px;color:var(--muted);margin-right:auto}
-.hierarchy .tt-diagram-toolbar output{font-size:10px;min-width:35px;text-align:center;color:var(--orange)}
+.hierarchy .tt-diagram-toolbar output{font-size:10px;min-width:35px;text-align:center;color:var(--accent-text)}
 .hierarchy .tt-viewport{height:min(650px,70vh);min-height:360px;overflow:auto;overscroll-behavior:contain;background-color:var(--bg);background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:18px 18px;cursor:grab;position:relative;touch-action:pan-x pan-y}
 .hierarchy .tt-viewport.tt-panning{cursor:grabbing}
 .hierarchy .tt-canvas{position:relative;box-sizing:content-box;min-width:100%;min-height:100%}
 .hierarchy .tt-stage{position:absolute;transform-origin:0 0}
 .hierarchy .tt-connectors{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 .hierarchy .tt-connectors path{stroke:var(--line);stroke-width:1.5;fill:none}
-.hierarchy .tt-connectors circle{fill:var(--orange)}
-.hierarchy .tt-node{position:absolute;width:230px;height:178px;border:1px solid var(--border);border-top:3px solid var(--orange);border-radius:7px;background:var(--surface);padding:11px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 6px #0002;cursor:default;overflow:hidden}
+.hierarchy .tt-connectors circle{fill:var(--brand-pink)}
+.hierarchy .tt-node{position:absolute;width:230px;height:178px;border:1px solid var(--border);border-top:3px solid var(--brand-pink);border-radius:7px;background:var(--surface);padding:11px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 6px #0002;cursor:default;overflow:hidden}
 .hierarchy .tt-node[data-state=done]{border-top-color:var(--green)}
 .hierarchy .tt-node[data-state=blocked]{border-top-color:#cc77ee}
 .hierarchy .tt-node[data-state=doing]{border-top-color:#38bdf8}
-.hierarchy .tt-node.tt-node-root{border-color:var(--orange)}
+.hierarchy .tt-node.tt-node-root{border-color:var(--brand-pink)}
 .hierarchy .tt-node-top{display:flex;gap:7px;align-items:center}
 .hierarchy .tt-node-title{font:inherit;line-height:1.4;font-size:12px;font-weight:700;background:transparent;border:0;padding:0;color:var(--strong);text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.hierarchy .tt-node-title:hover{color:var(--orange)}
+.hierarchy .tt-node-title:hover{color:var(--accent-text)}
 .hierarchy .tt-node-meta{display:flex;align-items:center;gap:5px;justify-content:space-between}
 .hierarchy .tt-node .owner-badge{max-width:108px;overflow:hidden;text-overflow:ellipsis}
 .hierarchy .tt-node .progress-wrap{margin:0}
 .hierarchy .tt-node .progress-pct{font-size:10px}
 .hierarchy .tt-node .tt-actions{justify-content:flex-start}
 .hierarchy .tt-node-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:5px;color:var(--muted);font-size:9px}
-.hierarchy .tt-node-bottom button{font:inherit;font-size:9px;border:0;background:transparent;color:var(--orange);padding:1px}
+.hierarchy .tt-node-bottom button{font:inherit;font-size:9px;border:0;background:transparent;color:var(--accent-text);padding:1px}
 .hierarchy .tt-scope-warning{font-size:10px;color:var(--muted);margin-top:9px}
-.hierarchy .tt-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--surface);color:var(--text);border:1px solid var(--orange);padding:11px 18px;border-radius:7px;z-index:500;box-shadow:0 4px 30px #0004;font-size:12px;max-width:90vw}
-.hierarchy .tt-mode{border:1px solid #ed7d3155;border-radius:6px;padding:12px;background:#ed7d310a}
+.hierarchy .tt-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--surface);color:var(--text);border:1px solid var(--brand-pink);padding:11px 18px;border-radius:7px;z-index:500;box-shadow:0 4px 30px #0004;font-size:12px;max-width:90vw}
+.hierarchy .tt-mode{border:1px solid #f7a4a255;border-radius:6px;padding:12px;background:#f7a4a20a}
 .hierarchy .tt-mode label{display:flex;gap:8px;align-items:center;color:var(--strong);font-size:12px;text-transform:none}
 .hierarchy .tt-mode p{color:var(--muted);font-size:11px;line-height:1.6;margin:7px 0 0 27px}
 .hierarchy .tt-gantt th,.hierarchy .tt-gantt td{padding:8px}
@@ -99,9 +99,9 @@
 .hierarchy .tt-bars{flex:1;position:relative;height:22px;min-width:180px;background:var(--alt);border:1px solid var(--border);border-radius:4px;overflow:hidden}
 .hierarchy .tt-bars i{position:absolute;height:6px;border-radius:2px}
 .hierarchy .tt-bars .planned{top:3px;background:var(--plan)}
-.hierarchy .tt-bars .actual{bottom:3px;background:var(--orange)}
+.hierarchy .tt-bars .actual{bottom:3px;background:var(--brand-pink)}
 .hierarchy .tt-legend{font-size:10px;color:var(--muted);margin-top:12px}
-.hierarchy .tt-stat-value{font-size:26px;font-weight:700;color:var(--orange)}
+.hierarchy .tt-stat-value{font-size:26px;font-weight:700;color:var(--accent-text)}
 .hierarchy .tt-task-summary{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border)}
 .hierarchy .tt-task-summary>div{flex:1}
 .hierarchy .tt-task-summary h3{font-size:12px;color:var(--strong)}
@@ -110,7 +110,7 @@
 .hierarchy .tt-settings h2{font-size:15px;margin-bottom:10px}
 .hierarchy .tt-settings p{font-size:11px;color:var(--muted)}
 .hierarchy .tt-settings-actions{display:flex;gap:10px;margin:16px 0}
-.hierarchy .tt-panel .btn-edit:hover{color:var(--orange)}
+.hierarchy .tt-panel .btn-edit:hover{color:var(--accent-text)}
 @media (max-width:900px){.hierarchy .tt-intro>span{display:none}
 .hierarchy .tt-select small{display:none}
 .hierarchy .tt-summary-top{flex-wrap:wrap}
@@ -149,19 +149,19 @@
   cursor:grab;touch-action:none;user-select:none
 }
 .hierarchy .tt-drag-handle:hover,.hierarchy .tt-drag-handle:focus-visible{
-  color:var(--orange);background:var(--alt);border-color:var(--border)
+  color:var(--accent-text);background:var(--alt);border-color:var(--border)
 }
 .hierarchy .tt-drag-handle:active{cursor:grabbing}
 .hierarchy .tt-row.tt-drag-source{opacity:.55}
-.hierarchy .tt-row.tt-drop-before{box-shadow:inset 0 3px var(--orange);background:var(--alt)}
-.hierarchy .tt-row.tt-drop-after{box-shadow:inset 0 -3px var(--orange);background:var(--alt)}
-.hierarchy .tt-row.tt-drop-inside{outline:2px solid var(--orange);outline-offset:-2px;background:var(--alt)}
+.hierarchy .tt-row.tt-drop-before{box-shadow:inset 0 3px var(--brand-pink);background:var(--alt)}
+.hierarchy .tt-row.tt-drop-after{box-shadow:inset 0 -3px var(--brand-pink);background:var(--alt)}
+.hierarchy .tt-row.tt-drop-inside{outline:2px solid var(--brand-pink);outline-offset:-2px;background:var(--alt)}
 .hierarchy .tt-root-drop{
   display:none;padding:12px 15px;text-align:center;font-size:11px;font-weight:700;
   color:var(--muted);border-bottom:1px dashed var(--border);background:var(--surface)
 }
 .hierarchy.tt-drag-active .tt-root-drop{display:block}
-.hierarchy .tt-root-drop.tt-drop-root{color:var(--orange);background:var(--alt);outline:2px dashed var(--orange);outline-offset:-2px}
+.hierarchy .tt-root-drop.tt-drop-root{color:var(--accent-text);background:var(--alt);outline:2px dashed var(--brand-pink);outline-offset:-2px}
 
 /* Diagram-only workspace: use available desktop width and height, not the list's max width. */
 .hierarchy.hierarchy--diagram .tt-page{max-width:none;width:100%;padding:14px}

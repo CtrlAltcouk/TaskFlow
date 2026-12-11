@@ -74,7 +74,7 @@ The UI exports and restores the entire TaskFlow instance (tasks, assignments, pe
 
 ## Branding
 
-Existing task tracker CSS remains. The header wordmark and favicon use outlines generated from the owner-supplied Modified Dela Gothic One font, with white Task (#ffffff) and exact CtrlAlt pink Flow (#f7a4a2), as defined in the CtrlAlt website source. The SVG needs no font download or external request. No other interface colours were changed.
+Existing task tracker CSS remains. The header wordmark and favicon use outlines generated from the owner-supplied Modified Dela Gothic One font, with white Task (#ffffff) and exact CtrlAlt pink Flow (#f7a4a2), as defined in the CtrlAlt website source. The SVG needs no font download or external request. The entire application uses the exact CtrlAlt brand pink (#F7A4A2) in place of legacy orange accents, including buttons, tabs, badges, Gantt, dashboard and hierarchy. Light-mode accent text uses a deeper rose for legibility; non-orange status colours and the original layout are retained.
 
 ## Development status
 

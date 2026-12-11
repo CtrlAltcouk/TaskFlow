@@ -16,3 +16,5 @@
 - Wait for LXC IPv4, routing, DNS and download endpoint connectivity before package installation. Offer container-only DNS recovery and retry, and fail on stale package indexes.
 
 - Expand hierarchy diagram to available screen width and height, default to readable 100% zoom, improve pointer-capture panning and retain pan position on refresh; Fit Diagram fits both axes.
+
+- Replace legacy orange throughout the interface with CtrlAlt brand pink (#F7A4A2), including charts, badges and hierarchy. Preserve readable accent text in light mode.

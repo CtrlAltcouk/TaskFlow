@@ -5,25 +5,25 @@
  */
 
 /* Prototype-style badges */
-.badge.open{background:#2a1e00;color:#ed7d31;border-color:#3d2d00}
+.badge.open{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent-line)}
 .badge.closed,.badge.complete,.badge.on-time{background:#0d2e0d;color:#4caf50;border-color:#1a4a1a}
-.badge.high{background:#2e1500;color:#ff8c42;border-color:#4a2200}
+.badge.high{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent-line)}
 .badge.project{background:#1e1e2e;color:#8899cc;border-color:#2a2a44}
 .badge.completed{background:#002a2e;color:#4dd0e1;border-color:#004a54}
-.badge.deferred{background:#2a2000;color:#ffab40;border-color:#3d3000}
+.badge.deferred{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent-line)}
 .badge.in-progress{background:#002a3a;color:#38bdf8;border-color:#004060}
 .badge.waiting-on-others{background:#2a0d3a;color:#cc77ee;border-color:#4a1a5c}
 .badge.invalid,.badge.late{background:#2a0000;color:#ff6b6b;border-color:#440000}
 .badge.not-started{background:#252525;color:#777;border-color:#333}
 
-html[data-theme="light"] .badge.open{background:#fff3cc;color:#8a6000;border-color:#ed7d31}
+
 html[data-theme="light"] .badge.closed,
 html[data-theme="light"] .badge.complete,
 html[data-theme="light"] .badge.on-time{background:#e8f5e8;color:#2a6a2a;border-color:#8bc98b}
-html[data-theme="light"] .badge.high{background:#ffe8d6;color:#8a3500;border-color:#f5a070}
+
 html[data-theme="light"] .badge.project{background:#e8eaf0;color:#3a4080;border-color:#9aa0cc}
 html[data-theme="light"] .badge.completed{background:#e0f7fa;color:#00696f;border-color:#80deea}
-html[data-theme="light"] .badge.deferred{background:#fff8e1;color:#7a5800;border-color:#ffd54f}
+
 html[data-theme="light"] .badge.in-progress{background:#e0f4ff;color:#0066aa;border-color:#99ccee}
 html[data-theme="light"] .badge.waiting-on-others{background:#f3e5f5;color:#6a1b9a;border-color:#ce93d8}
 html[data-theme="light"] .badge.invalid,
@@ -64,7 +64,7 @@ html[data-theme="light"] .badge.not-started{background:#efefef;color:#888;border
   border:1px solid var(--border);
   white-space:nowrap;
 }
-.subtask-progress{color:var(--orange);font-weight:700;white-space:nowrap}
+.subtask-progress{color:var(--accent-text);font-weight:700;white-space:nowrap}
 .subtask-progress.done{color:var(--green)}
 .days-cell{text-align:center;color:var(--muted)}
 .subtask-actions{display:flex;align-items:center;justify-content:flex-end;gap:3px;white-space:nowrap}
